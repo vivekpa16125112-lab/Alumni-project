@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlumniConnect – Stay Connected, Grow Together</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="logo">Alumni<span>Connect</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#directory">Directory</a>
+      <a href="#jobs">Jobs</a>
+      <a href="#events">Events</a>
+      <a href="#mentorship">Mentorship</a>
+      <a href="#news">News Feed</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" onclick="openModal('loginModal')">Log In</button>
+      <button class="btn-primary" onclick="openModal('registerModal')">Join Network</button>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">Home</a>
+    <a href="#directory">Directory</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#events">Events</a>
+    <a href="#mentorship">Mentorship</a>
+    <a href="#news">News Feed</a>
+    <button class="btn-primary" onclick="openModal('registerModal')">Join Network</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-shapes">
+    <div class="shape shape1"></div>
+    <div class="shape shape2"></div>
+    <div class="shape shape3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🎓 Trusted by 50,000+ Alumni Worldwide</div>
+    <h1>Where Alumni<br/><span class="gradient-text">Build Futures</span><br/>Together</h1>
+    <p class="hero-sub">Connect with your university network, find mentors, discover job opportunities, and attend reunions — all in one place.</p>
+    <div class="hero-btns">
+      <button class="btn-primary large" onclick="openModal('registerModal')">Get Started Free</button>
+      <button class="btn-ghost large" onclick="scrollTo('directory')">Explore Alumni</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>50K+</span><label>Alumni</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>1,200+</span><label>Jobs Posted</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>300+</span><label>Mentors</label></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>80+</span><label>Events/Year</label></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="profile-card floating">
+      <div class="pc-avatar" style="background:#6C63FF">RK</div>
+      <div class="pc-info">
+        <strong>Rahul Kumar</strong>
+        <span>Batch of 2019 · Google</span>
+        <div class="pc-tag">🟢 Open to Mentor</div>
+      </div>
+    </div>
+    <div class="profile-card floating delay1">
+      <div class="pc-avatar" style="background:#FF6584">AP</div>
+      <div class="pc-info">
+        <strong>Ananya Patel</strong>
+        <span>Batch of 2021 · Microsoft</span>
+        <div class="pc-tag">💼 Hiring</div>
+      </div>
+    </div>
+    <div class="profile-card floating delay2">
+      <div class="pc-avatar" style="background:#43D9A2">SM</div>
+      <div class="pc-info">
+        <strong>Siddharth Mehta</strong>
+        <span>Batch of 2018 · Startup Founder</span>
+        <div class="pc-tag">🎤 Speaking at Summit</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS TICKER -->
+<div class="achievements-bar">
+  <div class="ticker">
+    <span>🏆 Priya Sharma promoted to VP at Amazon</span>
+    <span>🚀 Rohan Gupta raised $5M seed round</span>
+    <span>🎓 Dr. Kavya Reddy published in Nature</span>
+    <span>🏅 Arjun Singh joined NASA's Mars Mission team</span>
+    <span>💡 Alumni Hackathon 2024 — Register Now!</span>
+    <span>🤝 500 new mentor-mentee connections this month</span>
+    <span>🏆 Priya Sharma promoted to VP at Amazon</span>
+    <span>🚀 Rohan Gupta raised $5M seed round</span>
+  </div>
+</div>
+
+<!-- ALUMNI DIRECTORY -->
+<section class="section" id="directory">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Alumni Directory</div>
+      <h2>Find Your <span class="gradient-text">People</span></h2>
+      <p>Search across batches, locations, industries, and companies</p>
+    </div>
+    <div class="search-bar-wrap">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search alumni by name, company, skill..." oninput="filterAlumni()"/>
+        <div class="search-filters">
+          <select id="batchFilter" onchange="filterAlumni()">
+            <option value="">All Batches</option>
+            <option value="2018">Batch 2018</option>
+            <option value="2019">Batch 2019</option>
+            <option value="2020">Batch 2020</option>
+            <option value="2021">Batch 2021</option>
+            <option value="2022">Batch 2022</option>
+          </select>
+          <select id="industryFilter" onchange="filterAlumni()">
+            <option value="">All Industries</option>
+            <option value="tech">Technology</option>
+            <option value="finance">Finance</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="education">Education</option>
+            <option value="startup">Startup</option>
+          </select>
+          <select id="locationFilter" onchange="filterAlumni()">
+            <option value="">All Locations</option>
+            <option value="bangalore">Bangalore</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi</option>
+            <option value="usa">USA</option>
+            <option value="uk">UK</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="alumni-grid" id="alumniGrid"></div>
+  </div>
+</section>
+
+<!-- JOB BOARD -->
+<section class="section dark-section" id="jobs">
+  <div class="container">
+    <div class="section-header light">
+      <div class="eyebrow">Job Board</div>
+      <h2>Opportunities from <span class="gradient-text">Your Network</span></h2>
+      <p>Jobs and internships posted exclusively by alumni</p>
+    </div>
+    <div class="jobs-grid" id="jobsGrid"></div>
+    <div class="center-btn">
+      <button class="btn-primary large">View All 1,200+ Jobs</button>
+    </div>
+  </div>
+</section>
+
+<!-- MENTORSHIP -->
+<section class="section" id="mentorship">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Mentorship Program</div>
+      <h2>Get Guided by the <span class="gradient-text">Best</span></h2>
+      <p>Our AI-powered system matches you with the right mentor based on your goals</p>
+    </div>
+    <div class="mentorship-layout">
+      <div class="mentorship-info">
+        <div class="m-feature">
+          <div class="m-icon">🤖</div>
+          <div>
+            <strong>AI Matching</strong>
+            <p>Smart algorithm matches you with mentors based on your goals, field, and batch</p>
+          </div>
+        </div>
+        <div class="m-feature">
+          <div class="m-icon">📅</div>
+          <div>
+            <strong>Easy Scheduling</strong>
+            <p>Book 1-on-1 sessions directly from the platform with calendar integration</p>
+          </div>
+        </div>
+        <div class="m-feature">
+          <div class="m-icon">🎯</div>
+          <div>
+            <strong>Goal Tracking</strong>
+            <p>Set milestones, track progress, and celebrate achievements together</p>
+          </div>
+        </div>
+        <div class="m-feature">
+          <div class="m-icon">💬</div>
+          <div>
+            <strong>Private Messaging</strong>
+            <p>Secure direct and group messaging for mentors and mentees</p>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="openModal('mentorModal')">Find My Mentor</button>
+      </div>
+      <div class="mentors-list" id="mentorsList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section dark-section" id="events">
+  <div class="container">
+    <div class="section-header light">
+      <div class="eyebrow">Events & Reunions</div>
+      <h2>Never Miss a <span class="gradient-text">Moment</span></h2>
+      <p>Reunions, workshops, hackathons, and networking nights</p>
+    </div>
+    <div class="events-grid" id="eventsGrid"></div>
+  </div>
+</section>
+
+<!-- NEWS FEED -->
+<section class="section" id="news">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">News Feed</div>
+      <h2>What's Happening in Your <span class="gradient-text">Network</span></h2>
+    </div>
+    <div class="news-layout">
+      <div class="news-feed" id="newsFeed"></div>
+      <div class="news-sidebar">
+        <div class="sidebar-card">
+          <h4>🔥 Trending in Network</h4>
+          <ul>
+            <li>#AlumniHackathon2024</li>
+            <li>#StartupFunding</li>
+            <li>#CampusReunion</li>
+            <li>#MentorshipWeek</li>
+            <li>#TechTalks</li>
+          </ul>
+        </div>
+        <div class="sidebar-card">
+          <h4>💰 Support Alumni Scholarships</h4>
+          <p>Help the next generation of students achieve their dreams.</p>
+          <div class="fundraise-bar">
+            <div class="fundraise-fill" style="width:68%"></div>
+          </div>
+          <span class="fundraise-text">₹6.8L raised of ₹10L goal</span>
+          <button class="btn-primary" style="width:100%;margin-top:12px" onclick="openModal('donateModal')">Donate Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRY CHAPTERS -->
+<section class="section chapters-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="eyebrow">Industry Chapters</div>
+      <h2>Find Your <span class="gradient-text">Tribe</span></h2>
+    </div>
+    <div class="chapters-grid">
+      <div class="chapter-card" style="--clr:#6C63FF">💻<span>Technology</span><small>12,400 members</small></div>
+      <div class="chapter-card" style="--clr:#FF6584">💰<span>Finance</span><small>8,200 members</small></div>
+      <div class="chapter-card" style="--clr:#43D9A2">🏥<span>Healthcare</span><small>5,600 members</small></div>
+      <div class="chapter-card" style="--clr:#FFA500">🎓<span>Education</span><small>4,100 members</small></div>
+      <div class="chapter-card" style="--clr:#FF4D6D">🚀<span>Startups</span><small>7,800 members</small></div>
+      <div class="chapter-card" style="--clr:#0EA5E9">🌍<span>Global Alumni</span><small>3,200 members</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Alumni<span>Connect</span></div>
+        <p>Building bridges between generations of achievers.</p>
+        <div class="socials">
+          <a href="#">LinkedIn</a>
+          <a href="#">Twitter</a>
+          <a href="#">Instagram</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h5>Platform</h5>
+        <a href="#">Directory</a>
+        <a href="#">Job Board</a>
+        <a href="#">Events</a>
+        <a href="#">Mentorship</a>
+      </div>
+      <div class="footer-links">
+        <h5>Institution</h5>
+        <a href="#">Admin Dashboard</a>
+        <a href="#">Analytics</a>
+        <a href="#">Fundraising</a>
+        <a href="#">Verification</a>
+      </div>
+      <div class="footer-links">
+        <h5>Support</h5>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 AlumniConnect. Built with ❤️ for alumni communities worldwide.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h3>Welcome Back</h3>
+    <p class="modal-sub">Log in to your alumni account</p>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+    <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"/></div>
+    <button class="btn-primary" style="width:100%">Log In</button>
+    <p class="modal-switch">Don't have an account? <a onclick="switchModal('loginModal','registerModal')">Join Now</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">✕</button>
+    <h3>Join AlumniConnect</h3>
+    <p class="modal-sub">Create your alumni profile</p>
+    <div class="form-row">
+      <div class="form-group"><label>First Name</label><input type="text" placeholder="Rahul"/></div>
+      <div class="form-group"><label>Last Name</label><input type="text" placeholder="Kumar"/></div>
+    </div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+    <div class="form-group"><label>Graduation Year</label>
+      <select><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option></select>
+    </div>
+    <div class="form-group"><label>Current Company</label><input type="text" placeholder="Google, Microsoft, etc."/></div>
+    <button class="btn-primary" style="width:100%">Create Account</button>
+    <p class="modal-switch">Already a member? <a onclick="switchModal('registerModal','loginModal')">Log In</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="mentorModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('mentorModal')">✕</button>
+    <h3>Find Your Mentor</h3>
+    <p class="modal-sub">Tell us your goals and we'll match you</p>
+    <div class="form-group"><label>Your Field of Interest</label>
+      <select><option>Software Engineering</option><option>Product Management</option><option>Data Science</option><option>Finance</option><option>Entrepreneurship</option></select>
+    </div>
+    <div class="form-group"><label>Primary Goal</label>
+      <select><option>Career Switch</option><option>Interview Prep</option><option>Startup Advice</option><option>Higher Studies</option><option>Leadership</option></select>
+    </div>
+    <div class="form-group"><label>Preferred Session Format</label>
+      <select><option>Video Call</option><option>Chat Only</option><option>In-Person (if nearby)</option></select>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="closeModal('mentorModal');alert('🎉 Great! We found 3 mentor matches for you. Check your email!')">Match Me Now</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="donateModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('donateModal')">✕</button>
+    <h3>Support Our Scholars</h3>
+    <p class="modal-sub">Your contribution changes lives</p>
+    <div class="donate-amounts">
+      <button class="donate-btn" onclick="selectDonate(this)">₹500</button>
+      <button class="donate-btn active" onclick="selectDonate(this)">₹1,000</button>
+      <button class="donate-btn" onclick="selectDonate(this)">₹2,500</button>
+      <button class="donate-btn" onclick="selectDonate(this)">₹5,000</button>
+    </div>
+    <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456"/></div>
+    <div class="form-row">
+      <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"/></div>
+      <div class="form-group"><label>CVV</label><input type="text" placeholder="123"/></div>
+    </div>
+    <button class="btn-primary" style="width:100%" onclick="closeModal('donateModal');alert('🙏 Thank you for your generous donation!')">Donate Now</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="rsvpModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('rsvpModal')">✕</button>
+    <h3 id="rsvpTitle">RSVP for Event</h3>
+    <p class="modal-sub">Confirm your attendance</p>
+    <div class="form-group"><label>Name</label><input type="text" placeholder="Your full name"/></div>
+    <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+    <div class="form-group"><label>Number of Guests</label><select><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <button class="btn-primary" style="width:100%" onclick="closeModal('rsvpModal');alert('✅ RSVP confirmed! See you there!')">Confirm RSVP</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
